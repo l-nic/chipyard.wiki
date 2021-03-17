@@ -1,0 +1,1 @@
+This page provides instructions to setup your AWS account for nanoPU simulations.
