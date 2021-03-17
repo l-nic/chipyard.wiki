@@ -31,11 +31,37 @@ See the [Chipyard documentation](https://chipyard.readthedocs.io/en/latest/index
 
 ## Rocket Chip
 
-[Rocket-Chip](https://github.com/l-nic/rocket-chip/tree/lnic-dev) 
+The [Rocket-Chip](https://github.com/l-nic/rocket-chip/tree/lnic-dev) repo contains all of the Chisel source code for the modified RISC-V Rocket core.
+Here is an overview of the relevant files:
+```
+rocket-chip/src/main/scala/rocket/ # All of the Chisel code for the Rocket core
+|-- RocketCore.scala # Modified rocket core pipeline
+|-- CSR.scala # Modified CSR File which instantiates the nanoPU's local TX/RX network queues
+|-- LNICQueues.scala # Implements the nanoPU's local TX/RX network queues and thread scheduler
+|-- LNICUtils.scala # Helper utilities
+```
+
+See the Chipyard documentation for more information about [Rocket-Chip](https://chipyard.readthedocs.io/en/latest/Generators/Rocket-Chip.html) and the [Rocket core](https://chipyard.readthedocs.io/en/latest/Generators/Rocket.html).
 
 ## L-NIC
 
-[L-NIC](https://github.com/l-nic/lnic)
+The [L-NIC](https://github.com/l-nic/lnic) repo contains the Chisel source code that implements the nanoPU's NIC.
+Here is an overview of the important files:
+```
+lnic/src/main/scala/
+|-- Arbiter.scala
+|-- Assemble.scala
+|-- Configs.scala
+|-- Egress.scala
+|-- Ingress.scala
+|-- LNIC.scala
+|-- Packetize.scala
+|-- PktGen.scala
+|-- RXQueues.scala
+|-- SimUtils.scala
+|-- Timers.scala
+|-- Utils.scala
+```
 
 ## Firesim
 
