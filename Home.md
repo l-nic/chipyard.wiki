@@ -10,10 +10,10 @@ In order to facilitate reproducibility, we have developed a custom AWS EC2 image
 We hope this artifact will provide a useful starting point for other researchers to build upon the nanoPU.
 See the following pages for additional documentation:
 
-* Repository Overview
-* AWS Setup Instructions
-* Verilator Simulations
-* Firesim Simulations
+* [[Repository Overview]]
+* [[AWS Setup Instructions]]
+* [[Verilator Simulations]]
+* [[Firesim Simulations]]
 
 
 
