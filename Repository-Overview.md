@@ -46,6 +46,10 @@ See the Chipyard documentation for more information about [Rocket-Chip](https://
 ## L-NIC
 
 The [L-NIC](https://github.com/l-nic/lnic) repo contains the Chisel source code that implements the nanoPU's NIC.
+A block diagram of the NIC architecture is shown below:
+
+[[images/transport-arch.png]]
+
 Here is an overview of the important files:
 ```
 lnic/src/main/scala/
