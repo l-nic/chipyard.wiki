@@ -1,6 +1,6 @@
 In order to experiment with the nanoPU artifact you will need access to an AWS account and you will need to configure that account to run Firesim simulations.
 
-The instructions provided on this page are adapted (almost verbatim) from the [Firesim documentation](https://docs.fires.im/en/latest/Initial-Setup/index.html). We include it here for convenience and also just in case the Firesim documentation changes in the future.
+The instructions provided on this page are adapted (almost verbatim) from the [Firesim documentation](https://docs.fires.im/en/latest/Initial-Setup/index.html). We include it here for convenience, clarity, and also just in case the Firesim documentation changes in the future.
 
 # First-time AWS User Setup
 
@@ -32,6 +32,7 @@ For the “Use Case Description”, you should describe your project and write s
 This process has a human in the loop, so you should submit it ASAP. YOu'll need to wait for the request to be approved before you can run the nanoPU [[Firesim Simulations]].
 
 Do not be surprised if the request is only partially granted. You only actually need 8 vCPUs to run the nanoPU Firesim simulations. 8 vCPUs is enough to launch one `f1.2xlarge` instance, which has one VU9P FPGA and can be used to simulate one nanoPU node.
+
 
 # Configuring Required Infrastructure in Your AWS Account
 
@@ -114,3 +115,69 @@ At this point, we are finished with the general account configuration. You shoul
 ## Subscribe to the AWS FPGA Developer AMI
 
 Go to the [AWS Marketplace page for the FPGA Developer AMI](https://aws.amazon.com/marketplace/pp/B06VVYBLZZ). Click the button to subscribe to the FPGA Dev AMI (it should be free) and follow the prompts to accept the EULA (but do not launch any instances).
+
+
+# Setting up you Manager Instance
+
+We have created a custom Amazon Machine Image (AMI) that has the necessary tools and repositories needed to run all the nanoPU simulations.
+You should use this AMI for your Firesim manager instance.
+
+## Launching a “Manager Instance”
+
+Now, we need to launch a “Manager Instance” that acts as a “head” node that we will `ssh` or `mosh` into to work from.
+We will use a `c5.4xlarge`, running the our custom nanoPU artifact AMI.
+
+Head to the [EC2 Management Console](https://console.aws.amazon.com/ec2/v2/home). In the top right corner, ensure that the correct region is selected.
+
+To launch a manager instance, follow these steps:
+
+1. From the main page of the EC2 Management Console, click `Launch Instance`. We use an on-demand instance here, so that your data is preserved when you stop/start the instance, and your data is not lost when pricing spikes on the spot market.
+2. When prompted to select an AMI, search in the Community AMIs tab for `nanoPU Firesim AMI - 1.0.0`. **DO NOT USE ANY OTHER VERSION**
+3. When prompted to choose an instance type, select the instance type of your choosing. A good choice is a `c5.4xlarge`.
+4. On the “Configure Instance Details” page:
+* First make sure that the `firesim` VPC is selected in the drop-down box next to “Network”. Any subnet within the `firesim` VPC is fine.
+* Additionally, check the box for “Protect against accidental termination.” This adds a layer of protection to prevent your manager instance from being terminated by accident. You will need to disable this setting before being able to terminate the instance using usual methods.
+* On the next page (“Add Storage”), increase the size of the root EBS volume to ~300GB. The default of 65GB can quickly become too small as you accumulate large Vivado reports/outputs and large waveforms. You should get rid of the small (5GB) secondary volume that is added by default.
+* You can skip the “Add Tags” page, unless you want tags.
+* On the “Configure Security Group” page, select the `firesim` security group that was automatically created for you earlier.
+* On the review page, click the button to launch your instance.
+
+Make sure you select the `firesim` key pair that we setup earlier.
+
+## Access your instance
+
+We HIGHLY recommend using either ssh with a screen/tmux session running on your manager instance or [mosh](https://mosh.org/) to ensure that long-running jobs are not killed by a bad network connection to your manager instance.
+
+`ssh` into your manage instance like so:
+```
+ssh -i firesim.pem -L 8888:localhost:8888 centos@YOUR_INSTANCE_IP
+```
+
+Note that we need to use the `firesim.pem` key that we created earlier and we are forwarding port 8888 over the ssh connection so that we can access the Jupyter notebook server that we will run on the manager instance to view the simulation results.
+
+Now that our manager instance is started, copy the private key that you downloaded from AWS earlier (`firesim.pem`) to `~/firesim.pem` on your manager instance. This step is required to give the manager access to the instances it launches for you.
+
+## Set up the evironment
+
+Run the following:
+```
+$ cd chipyard/sims/firesim
+$ source sourceme-f1-manager.sh
+```
+
+This will have initialized the AWS shell, added the RISC-V tools to your path, and started an `ssh-agent` that supplies `~/firesim.pem` automatically when you use `ssh` to access other nodes. Sourcing this the first time will take some time – however each time after that should be instantaneous. Also, if your `firesim.pem` key requires a passphrase, you will be asked for it here and `ssh-agent` should cache it.
+
+**Every time you login to your manager instance you should ``cd`` into your firesim directory and source this file again.**
+
+## Completing Setup Using the Manager
+
+The FireSim manager contains a command that will interactively guide you through the rest of the FireSim setup process. To run it, do the following:
+```
+firesim managerinit
+```
+
+This will first prompt you to setup AWS credentials on the instance, which allows the manager to automatically manage build/simulation nodes. See https://docs.aws.amazon.com/cli/latest/userguide/tutorial-ec2-ubuntu.html#configure-cli-launch-ec2 for more about these credentials. When prompted, you should specify the same region that you chose above and set the default output format to `json`.
+
+Next, it will create initial configuration files, which we will edit in later sections. Finally, it will prompt you for an email address, which is used to send email notifications upon FPGA build completion and optionally for workload completion. You can leave this blank if you do not wish to receive any notifications, but this is not recommended.
+
+Now you’re ready to launch nanoPU simulations!
