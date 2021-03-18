@@ -1,1 +1,1 @@
-This page describes how to run the nanoPU Firesim simulations.
+[Firesim](https://fires.im/) 
