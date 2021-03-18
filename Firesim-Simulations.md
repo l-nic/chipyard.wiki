@@ -28,7 +28,7 @@ While waiting for the simulation to complete, you can ssh into the F1 instance f
 ```
 ssh F1_INSTANCE_IP
 screen -r fsim0   # attach to the simulated nanoPU's console
-screen -t switch0 # attach to the load generator's log file
+screen -r switch0 # attach to the load generator's log file
 ```
 
 We have created a simple script that runs all the firesim simulations sequentially so that the above commands do not need to be entered manually:
