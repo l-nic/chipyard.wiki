@@ -5,6 +5,29 @@ This page describes the Verilator simulation framework and how to use it to repr
 
 # Verilator Simulation Framework
 
+The figure below depicts the Verilator simulation framework that we set up.
+
+[[images/Verilator-Sims.png]]
+
+The simulated nanoPU runs in a Verilator process that is able to execute about 1K cycles every second.
+A timestamp module inserts timestamps into packets as they arrive at and depart from the nanoPU; we use these timestamps to measure the nanoPU's wire-to-wire latency and throughput.
+The Verilator process is attached to a Linux TAP interface which functions as a virtual network for our simulations.
+
+We use a Python unit testing framework which we call [net-app-tester.py](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/net-app-tester.py) to generate test messages and process the nanoPU's response messages by reading and writing to the Linux Tap interface. It uses [Python Scapy](https://scapy.net/) for performing network IO.
+The Python test program will log statistics such as latency or throughput and write the results to a CSV file.
+
+The general simulation flow is as follows:
+1. Start the Python `net-app-tester`, which will wait for an initial "boot complete" message sent by the nanoPU after it has booted and it ready to start processing packets.
+2. Start the Verilator simulation.
+3. Wait for the Python test to complete.
+4. Kill the Verilator simulation.
+
+The simulation results logged by the Python test program will be written to the `results/` directory and the waveforms produced by the Verilator simulations will be a `.vcd` file in the current directory.
+You can view the waveforms using [gtkwave](http://gtkwave.sourceforge.net/).
+
+We have created a simple program called [run_verilator_sims.py](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/run_verilator_sims.py) which uses the Python subprocess module to manage both the Python unit testing process and the Verilator process.
+This script makes it easier for the user to run the simulations.
+
 # Running the Simulations
 
 ## Setup
