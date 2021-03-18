@@ -78,7 +78,7 @@ Note that you can also run each simulation separately if you prefer:
 # ./run_verilator_sims.py --fig6
 ```
 
-## Analyze Results
+## Analyze the Results
 
 We will use a [Jupyter notebook](https://jupyter.org/) to view the simulation results.
 Jupyter notebooks, plus `matplotlib`, plus `pandas` is a great way of interacting with and visualizing data.
