@@ -88,13 +88,25 @@ The assembly module reassembles data packets, which might arrive out-of-order, i
 Once the final packet of a message is received, a message descriptor is scheduled for delivery to the global RX queues.
 The global RX queues then load balance messages across cores using the Join Bounded Shortest Queue (JBSQ) policy on a per-application basis.
 
-The Chisel source code that implements this architecture can be found at `lnic/src/main/scala/`.
+The Chisel source code at `lnic/src/main/scala/` implements this architecture and programs it to deploy the [NDP](https://discovery.ucl.ac.uk/id/eprint/10068163/1/ndp.pdf) transport protocol.
 
 # Firesim
 
-[Firesim](https://github.com/l-nic/firesim/tree/lnic-dev)
+The [Firesim](https://github.com/l-nic/firesim/tree/lnic-dev) repo provides all of the infrastructure that is required to run FPGA-accelerated, cycle-accurate simulations on AWS.
+Here is a brief overview of the relevant files:
+
+```
+firesim/
+|-- deploy/workloads/ # Contains the config files used to run firesim evaluations
+|-- target-design/switch/ # The cycle-accurate C++ switch model / load generator used for our evaluations.
+```
+
+See the [Firesim documentation](https://docs.fires.im/en/latest/index.html) for detailed information about the platform and its usage.
 
 # Fire Marshal
 
-[FireMarshal](https://github.com/l-nic/FireMarshal/tree/lnic-dev)
+[FireMarshal](https://github.com/l-nic/FireMarshal/tree/lnic-dev) is a separate repo that is used by Firesim to build and configure workloads.
+The nanoPU workloads are defined in `firemarshal/lnic-workloads`.
+
+See the [FireMarshal documentation](https://firemarshal.readthedocs.io/en/latest/) for detailed usage information.
 
