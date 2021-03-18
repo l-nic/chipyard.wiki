@@ -35,7 +35,7 @@ The [Rocket-Chip](https://github.com/l-nic/rocket-chip/tree/lnic-dev) repo conta
 Here is an overview of the relevant files:
 ```
 rocket-chip/src/main/scala/rocket/ # All of the Chisel code for the Rocket core
-|-- RocketCore.scala # Modified rocket core pipeline
+|-- RocketCore.scala # Modified rocket core pipeline, including modified register file read/write logic
 |-- CSR.scala # Modified CSR File which instantiates the nanoPU's local TX/RX network queues
 |-- LNICQueues.scala # Implements the nanoPU's local TX/RX network queues and thread scheduler
 |-- LNICUtils.scala # Helper utilities
