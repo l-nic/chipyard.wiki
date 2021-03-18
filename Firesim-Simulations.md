@@ -13,11 +13,28 @@ The FPGA simulation is connected to a cycle-accurate, [C++ load generator](https
 The load generator generates requests for the nanoPU and measures the end-to-end response time (in terms of simulated clock cycles).
 Firesim allows us to simulate processing of tens of thousands of requests in just a few minutes.
 
-The general simulation flow is as follows:
-1. `cd ~/chipyard/`
-1. `firesim launchrunfarm`
-
 [[images/Firesim-topo.png]]
+
+The general simulation flow is as follows:
+1. `cd ~/chipyard/sims/firesim/deploy`
+2. `EXP_CONFIG=workloads/lnic-evaluation/config_<experiment-name>_runtime.ini`
+3. `firesim -c $EXP_CONFIG launchrunfarm`
+4. `firesim -c $EXP_CONFIG infrasetup`
+5. `firesim -c $EXP_CONFIG runworkload`
+6. Wait for the simulation to complete.
+7. `firesim -c $EXP_CONFIG terminaterunfarm`
+
+While waiting for the simulation to complete, you can ssh into the F1 instance from your manager instance and attach to either the simulated nanoPU's console or the load generator's log file:
+```
+ssh F1_INSTANCE_IP
+screen -r fsim0   # attach to the simulated nanoPU's console
+screen -t switch0 # attach to the load generator's log file
+```
+
+We have created a simple script that runs all the firesim simulations sequentially so that the above commands do not need to be entered manually:
+```
+./run_firesim_sims.sh
+```
 
 # Running the Simulations
 
@@ -66,4 +83,15 @@ At this point, you should be able to view all the plots created from the Firesim
 # Build the FPGA image
 
 Compiling an FPGA image from the Chisel source code takes several hours.
-In order to expedite this process, we have provided a pre-compiled FPGA image
+In order to expedite this process, we have provided a pre-compiled FPGA image that runs the simulated nanoPU in Firesim.
+However, you may also want to modify the Chisel source code and generate your own FPGA image.
+Here are the instructions to do so.
+
+**TODO**
+
+# Additional Topologies
+
+In addition to the one described at the top of this page, we have also used other Firesim topologies in our evaluations.
+One of those topologies uses 81 AWS FPGAs to simulate 81 nanoPU servers.
+Getting access to this many AWS FPGA requires special permission from AWS so it is a non-trivial simulation to run.
+We plan to describe other nanoPU Firesim evaluations here in the future.
