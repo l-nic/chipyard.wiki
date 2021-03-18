@@ -58,6 +58,7 @@ $ cd ~/chipyard/sims/verilator
 $ make debug CONFIG=LNICSimNetworkQuadRocketConfig -j16
 $ make debug CONFIG=IceNICSimNetworkRocketConfig TOP=TopIceNIC MODEL=TestHarnessIceNIC VLOG_MODEL=TestHarnessIceNIC -j16
 ```
+These simulation models only need to be recompiled if changes are made to the Chisel source code.
 
 ## Run
 
