@@ -117,7 +117,7 @@ At this point, we are finished with the general account configuration. You shoul
 Go to the [AWS Marketplace page for the FPGA Developer AMI](https://aws.amazon.com/marketplace/pp/B06VVYBLZZ). Click the button to subscribe to the FPGA Dev AMI (it should be free) and follow the prompts to accept the EULA (but do not launch any instances).
 
 
-# Setting up you Manager Instance
+# Setting up your Manager Instance
 
 We have created a custom Amazon Machine Image (AMI) that has the necessary tools and repositories needed to run all the nanoPU simulations.
 You should use this AMI for your Firesim manager instance.
