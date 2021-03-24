@@ -1,4 +1,4 @@
-# nanoPU (a.k.a IONIC) Artifact Documentation
+# nanoPU (a.k.a. IONIC) Artifact Documentation
 
 The nanoPU is a new NIC-CPU co-design to minimize latency of the host network stack.
 It achieves its goal by providing a _fast path_ between the network and applications, which has the following characteristics: (1) it moves key resource scheduling decisions from software to hardware (reliable network transport \& congestion control, RPC load balancing across cores, thread scheduling) allowing them to operate much more efficiently, and (2) it provides a path directly between the network and applications which bypasses the cache and memory hierarchy placing arriving messages directly into the CPU register file.
