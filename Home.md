@@ -14,3 +14,9 @@ See the following pages for additional documentation:
 * [[AWS Setup Instructions]]
 * [[Verilator Simulations]]
 * [[Firesim Simulations]]
+
+### Note to OSDI Artifact Evaluation Committee
+
+For the "Kick the Tires" phase, please do the following:
+* Complete the instructions listed in [[AWS Setup Instructions]].
+* Complete the instructions listed in both [[Verilator Simulations]] and [[Firesim Simulations]] up to the **Test** section.
