@@ -31,10 +31,15 @@ screen -r fsim0   # attach to the simulated nanoPU's console
 screen -r switch0 # attach to the load generator's log file
 ```
 
-We have created a simple script that runs all the firesim simulations sequentially so that the above commands do not need to be entered manually:
-```
-./run_firesim_sims.sh
-```
+We have created a simple script called [run-nanoPU-sims.sh](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/run-nanoPU-sims.sh) that runs all the firesim simulations sequentially so that all of the above commands do not need to be entered manually.
+
+# Simulation Descriptions
+
+### Microbenchmark Evaluations
+
+### MICA
+
+### Set Intersection
 
 # Running the Simulations
 
@@ -47,21 +52,48 @@ ssh -i firesim.pem -L 8888:localhost:8888 centos@YOUR_INSTANCE_IP
 
 Set up the environment:
 ```
-$ cd ~/chipyard/sims/firesim
-$ source sourceme-f1-manager.sh
+cd ~/chipyard/sims/firesim
+source sourceme-f1-manager.sh
 ```
 
 Next, compile the RISC-V test programs if you have not already done so:
 ```
-$ cd ~/chipyard/tests-lnic
-$ make
-$ cd ~/chipyard/tests-icenic
-$ make
+cd ~/chipyard/tests-lnic
+make
+cd ~/chipyard/tests-icenic
+make
 ```
+The set intersection application is located in a different directory. Make sure that is compiled too:
+```
+cd ~/chipyard/software/set-intersection/
+make
+```
+
+Launch the F1 instance that we will use for our firesim simulations:
+```
+cd ~/chipyard/sims/firesim/deploy/
+firesim -c workloads/lnic-evaluation/config_lnic_scheduling_runtime.ini launchrunfarm
+```
+
+## Test
+
+To make sure that everything is setup correctly, run a simple test simulation using the [run-nanoPU-test.sh](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/run-nanoPU-test.sh) script:
+```
+cd ~/chipyard/sims/firesim/deploy/
+./run-nanoPU-test.sh
+```
+The simulation should complete with no errors and you should see CSV files located in `nanoPU-results/lnic_test/switch0/`.
+
+If you are not planning to run anymore simulations, terminate the F1 instance using this command: `firesim -c workloads/lnic-evaluation/config_lnic_scheduling_runtime.ini terminaterunfarm`. Otherwise, we will use the same instance to run more simulations in the next section.
 
 ## Run
 
-**TODO**
+Run all of the nanoPU Firesim simulations, which will take about **one hour** to complete:
+```
+cd ~/chipyard/sims/firesim/deploy/
+./run-nanoPU-sims.sh
+```
+CSV files containing the simulation results will be logged in the `nanoPU-results/` directory.
 
 ## Analyze the Results
 
@@ -73,12 +105,11 @@ $ cd ~
 $ jupyter notebook
 ```
 
-Visit: http://localhost:8888 in your browser and log onto the jupyter notebook server.
-Note that we are able to do this because we are forwarding port 8888 over the ssh connection to the manager.
+When you start the jupyter notebook it should provide you with a link that looks like: `http://localhost:8888/tree?token=<TOKEN-NUMBER>`. Visit this link using your local web browser. Note that we are able to do this because we are forwarding port 8888 over the ssh connection to the manager.
 
-Open the `Firesim-Evals.ipynb` notebook located in the `chipyard/sims/firesim/deploy/` directory.
-Select the option to restart and run all cells.
-At this point, you should be able to view all the plots created from the Firesim simulation results and it should closely match the plots presented in the paper.
+Open the [Firesim-Evals.ipynb](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/Firesim-Evals.ipynb) notebook located in the `chipyard/sims/firesim/deploy/` directory.
+Select `Kernel` > `Restart & Run All`.
+At this point, you should be able to view all the plots created from the Firesim simulation results.
 
 # Build the FPGA image
 
@@ -87,7 +118,23 @@ In order to expedite this process, we have provided a pre-compiled FPGA image th
 However, you may also want to modify the Chisel source code and generate your own FPGA image.
 Here are the instructions to do so.
 
-**TODO**
+Update the S3 bucket name in `~/chipyard/sims/firesim/deploy/config_build.ini`. The name needs to be globally unique. A good option is `s3bucketname=firesim-yournamehere`.
+
+Run the following command to build a new Amazon FPGA Image (AFI). This will take about 5-6 hours to complete.
+```
+cd ~/chipyard/sims/firesim/deploy/
+firesim buildafi
+```
+
+After it completes you should receive an email notification that looks like the following:
+**TODO: insert image here.**
+
+Remove the current entry in `~/chipyard/sims/firesim/deploy/config_hwdb.ini` and add the new entry as instructed in the email.
+At this point, you can run simulations that use your new FPGA image.
+
+**TIP:** It is always a good idea to make sure that there are no timing errors with your new FPGA image.
+Firesim will copy logs and reports into the `results-build/` directory after the build completes.
+You can use these files to debug build issues as well as check for timing errors.
 
 # Additional Topologies
 
