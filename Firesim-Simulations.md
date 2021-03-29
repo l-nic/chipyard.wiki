@@ -33,13 +33,37 @@ screen -r switch0 # attach to the load generator's log file
 
 We have created a simple script called [run-nanoPU-sims.sh](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/run-nanoPU-sims.sh) that runs all the firesim simulations sequentially so that all of the above commands do not need to be entered manually.
 
-# Simulation Descriptions
+# Description of Simulations
 
-### Microbenchmark Evaluations
+## Microbenchmark Evaluations
 
-### MICA
+For our microbenchmarks, we use a single RISC-V program called [lnic-evaluation.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-evaluation.c).
+Depending on the test, this program will configure the nanoPU with the appropriate number of threads running on each of the four cores, at the appropriate priority level.
+The [load generator](https://github.com/l-nic/firesim/blob/lnic-dev/target-design/switch/switch.cc) generates requests and measures the end-to-end response time as it gradually increases the offered load on the system.
 
-### Set Intersection
+As described in the paper, we perform three microbenchmarks:
+* **Priority Thread Scheduling** - Compares the tail response time when using the nanoPU's hardware thread scheduler against a simple timer-interrupt driven thread scheduler.
+* **Bounded Message Processing Time** - Demonstrates the benefit of bounding the message processing time of high priority applications.
+* **Core Selection** - Demonstrates that the nanoPU's NIC is able to efficiently load balance requests across cores.
+
+The config files used for these Firesim simulations are located [here](https://github.com/l-nic/firesim/tree/lnic-dev/deploy/workloads/lnic-evaluation).
+
+## MICA
+
+This artifact enables you to run the MICA key-value store on the nanoPU and evaluate its tail response time under load.
+The nanoPU MICA program is called [lnic-multi-core-mica.cc](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-multi-core-mica.cc).
+The paper also includes a comparison against MICA running on the traditional system (IceNIC).
+These results can be obtained using the standard chipyard / firesim repos and we do not include this simulation in the artifact.
+
+The config file used for the MICA Firesim simulation is called [config_lnic_mica_runtime.ini](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/workloads/lnic-multi-core-mica/config_lnic_mica_runtime.ini).
+
+## Set Intersection
+
+The set intersection operation is commonly used in information retrieval systems. The [lnic-intersect.cc](https://github.com/l-nic/chipyard/blob/lnic-dev/software/set-intersection/lnic-intersect.cc) program implements this operation on the nanoPU.
+The paper also includes a comparison against this application running on the traditional system (IceNIC).
+These results can be obtained using the standard chipyard / firesim repos and we do not include this simulation in the artifact.
+
+The config file used for the Set Intersection Firesim simulation is called [config_lnic_intersect_runtime.ini](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/workloads/lnic-intersect/config_lnic_intersect_runtime.ini).
 
 # Running the Simulations
 
@@ -48,6 +72,11 @@ We have created a simple script called [run-nanoPU-sims.sh](https://github.com/l
 First `ssh` into your manager instance if you have not already done so:
 ```
 ssh -i firesim.pem -L 8888:localhost:8888 centos@YOUR_INSTANCE_IP
+```
+
+We **highly** recommend using a `tmux` session for the following commands to ensure that simulation results are not lost as a result of a flaky network connection to your manager:
+```
+tmux new -s firesim
 ```
 
 Set up the environment:
@@ -111,7 +140,7 @@ Open the [Firesim-Evals.ipynb](https://github.com/l-nic/firesim/blob/lnic-dev/de
 Select `Kernel` > `Restart & Run All`.
 At this point, you should be able to view all the plots created from the Firesim simulation results.
 
-# Build the FPGA image
+# Building the FPGA Image
 
 Compiling an FPGA image from the Chisel source code takes several hours.
 In order to expedite this process, we have provided a pre-compiled FPGA image that runs the simulated nanoPU in Firesim.
@@ -127,7 +156,7 @@ firesim buildafi
 ```
 
 After it completes you should receive an email notification that looks like the following:
-**TODO: insert image here.**
+[[images/aws-notification.png]]
 
 Remove the current entry in `~/chipyard/sims/firesim/deploy/config_hwdb.ini` and add the new entry as instructed in the email.
 At this point, you can run simulations that use your new FPGA image.
