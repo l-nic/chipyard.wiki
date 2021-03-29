@@ -27,6 +27,36 @@ You can view the waveforms using [gtkwave](http://gtkwave.sourceforge.net/).
 
 We have created a simple program called [run_verilator_sims.py](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/run_verilator_sims.py) which uses the Python subprocess module to manage both the Python unit testing process and the Verilator process. This script makes it easier for the user to run the simulations.
 
+# Description of Simulations
+
+## Loopback Latency / Throughput
+
+This simulation measures the wire-to-wire latency and throughput of the nanoPU across various message sizes.
+We run the [lnic-loopback-latency.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-loopback-latency.c) program on the simulated nanoPU when measuring latency and the [lnic-loopback-throughput.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-loopback-throughput.c) program when measuring throughput.
+Each of these programs simply retransmit any received messages as fast as possible without doing any useful work. The main difference between the two programs is how message timestamps are copied into the transmitted messages. These timestamps are used to measure latency or throughput.
+
+The corresponding programs for the traditional (IceNIC) system are called [icenic-loopback-latency.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-icenic/icenic-loopback-latency.c) and [icenic-loopback-throughput-batch.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-icenic/icenic-loopback-throughput-batch.c).
+
+The `net-app-tester` contains a unit test class called [LoopbackTest](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/net-app-tester.py#L81), which is used to generate the test messages, process the responses, and log the measurements.
+
+## Loopback-with-Increment Throughput
+
+This simulation is very similar to the loopback test, however, this time the application increments each 8B word of the message by 1 before transmitting it back to the sender.
+The RISC-V program that we run on the nanoPU is called [lnic-stream-throughput.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-stream-throughput.c).
+
+The corresponding RISC-V program for the traditional (IceNIC) system is called [icenic-stream-batch.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-icenic/icenic-stream-batch.c).
+
+The `net-app-tester` unit test class is called [StreamTest](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/net-app-tester.py#L207).
+
+## Dot Product Microbenchmark
+
+In this simulation, the program running on the nanoPU / traditional system computes the dot product between an in-memory vector and a vector that is contained within the arriving message, then generates a response message that contains the result.
+We test both a naive and optimal implementation of this program on the nanoPU. The naive implementation is called [lnic-dot-product-naive.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-dot-product-naive.c) and the optimal version is called [lnic-dot-product-opt.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-lnic/lnic-dot-product-opt.c).
+
+The corresponding traditional implementation of this microbenchmark is called [icenic-dot-product-batch.c](https://github.com/l-nic/chipyard/blob/lnic-dev/tests-icenic/icenic-dot-product-batch.c).
+
+The `net-app-tester`'s [DotProdTest](https://github.com/l-nic/chipyard/blob/lnic-dev/software/net-app-tester/net-app-tester.py#L279) unit test class generates the test messages, checks the response message, and logs the system throughput.
+
 # Running the Simulations
 
 ## Setup
