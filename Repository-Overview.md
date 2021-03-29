@@ -13,7 +13,7 @@ Here are a few important directories in the chipyard repo:
 
 ```
 chipyard/
-|-- test-lnic/ # nanoPU application code
+|-- tests-lnic/ # nanoPU application code
 |-- tests-icenic/ # Traditional NIC (i.e., IceNIC) application code
 |-- sims/
 |    |-- verilator/ # Verilator simulation infrastructure
