@@ -133,7 +133,7 @@ Head to the [EC2 Management Console](https://console.aws.amazon.com/ec2/v2/home)
 To launch a manager instance, follow these steps:
 
 1. From the main page of the EC2 Management Console, click `Launch Instance`. We use an on-demand instance here, so that your data is preserved when you stop/start the instance, and your data is not lost when pricing spikes on the spot market.
-2. When prompted to select an AMI, search in the Community AMIs tab for `nanoPU Firesim AMI - 1.0.0`. **DO NOT USE ANY OTHER VERSION**
+2. When prompted to select an AMI, search in the Community AMIs tab for "**nanoPU Artifact v1.0**". _DO NOT USE ANY OTHER VERSION_
 3. When prompted to choose an instance type, select the instance type of your choosing. A good choice is a `c5.4xlarge`.
 4. On the “Configure Instance Details” page:
 * First make sure that the `firesim` VPC is selected in the drop-down box next to “Network”. Any subnet within the `firesim` VPC is fine.
