@@ -111,7 +111,7 @@ To make sure that everything is setup correctly, run a simple test simulation us
 cd ~/chipyard/sims/firesim/deploy/
 ./run-nanoPU-test.sh
 ```
-The simulation should complete with no errors and you should see CSV files located in `nanoPU-results/lnic_test/switch0/`.
+The simulation should take about 10 minutes to complete. Part of the reason for the long runtime is because we need to set up a fresh F1 instance. If you run the simulation a second time, you'll see that it runs much faster. The simulation will write CSV files to `nanoPU-results/lnic_test/switch0/`.
 
 If you are not planning to run anymore simulations, terminate the F1 instance using this command: `firesim -c workloads/lnic-evaluation/config_lnic_scheduling_runtime.ini terminaterunfarm`. Otherwise, we will use the same instance to run more simulations in the next section.
 
