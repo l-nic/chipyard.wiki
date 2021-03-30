@@ -138,7 +138,7 @@ To launch a manager instance, follow these steps:
 4. On the “Configure Instance Details” page:
 * First make sure that the `firesim` VPC is selected in the drop-down box next to “Network”. Any subnet within the `firesim` VPC is fine.
 * Additionally, check the box for “Protect against accidental termination.” This adds a layer of protection to prevent your manager instance from being terminated by accident. You will need to disable this setting before being able to terminate the instance using usual methods.
-* On the next page (“Add Storage”), increase the size of the root EBS volume to ~300GB. The default of 65GB can quickly become too small as you accumulate large Vivado reports/outputs and large waveforms. You should get rid of the small (5GB) secondary volume that is added by default.
+* On the next page (“Add Storage”), make sure the size of the root EBS volume is ~256GB. Vivado reports/outputs and large simulation waveforms consume a lot of space.
 * You can skip the “Add Tags” page, unless you want tags.
 * On the “Configure Security Group” page, select the `firesim` security group that was automatically created for you earlier.
 * On the review page, click the button to launch your instance.
