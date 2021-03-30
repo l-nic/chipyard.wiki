@@ -8,7 +8,7 @@ If you’ve never used AWS before and don’t have an account, follow the instru
 
 ## Creating an AWS Account
 
-First, you’ll need an AWS account. Create one by going to [aws.amazon.com](aws.amazon.com) and clicking “Sign Up.” You will have to give it a credit card number.
+First, you’ll need an AWS account. Create one by going to [aws.amazon.com](https://aws.amazon.com/) and clicking “Sign Up.” You will have to give it a credit card number.
 
 ## Requesting Limit Increases
 
@@ -19,7 +19,7 @@ To request a limit increase, follow these steps: https://docs.aws.amazon.com/AWS
 You’ll probably want to start out with the following request, depending on your existing limits:
 ```
 Limit Type:                EC2 Instances
-Region:                    US East (Northern Virginia)
+Region:                    US West (Oregon)
 Primary Instance Type:     All F instances
 Limit:                     Instance Limit
 New limit value:           64
@@ -29,9 +29,10 @@ For the region, you should select one of: `us-east-1` (N. Virginia), `us-west-2`
 
 For the “Use Case Description”, you should describe your project and write something about hardware simulation and mention that information about the tool you’re using can be found at: https://fires.im
 
-This process has a human in the loop, so you should submit it ASAP. YOu'll need to wait for the request to be approved before you can run the nanoPU [[Firesim Simulations]].
+This process has a human in the loop, so you should submit it ASAP. You'll need to wait for the request to be approved before you can run the nanoPU [[Firesim Simulations]].
 
-Do not be surprised if the request is only partially granted. You only actually need 8 vCPUs to run the nanoPU Firesim simulations. 8 vCPUs is enough to launch one `f1.2xlarge` instance, which has one VU9P FPGA and can be used to simulate one nanoPU node.
+Do not be surprised if the request is only partially granted. You only actually need 8 vCPUs to run the nanoPU Firesim simulations.
+8 vCPUs is enough to launch one `f1.2xlarge` instance, which has one VU9P FPGA and can be used to simulate one nanoPU node.
 
 
 # Configuring Required Infrastructure in Your AWS Account
@@ -52,7 +53,7 @@ To do so, click “Key Pairs” under “Network & Security” in the left-sideb
 
 ## Check your EC2 Instance Limits
 
-AWS limits access to particular instance types for new/infrequently used accounts to protect their infrastructure. You should make sure that your account has access to `f1.2xlarge` and `c5.4xlarge` instances by looking at the “Limits” page in the EC2 panel, which you can access [here](https://console.aws.amazon.com/ec2/v2/home#Limits:). The values listed on this page represent the maximum number of any of these instances that you can run at once, which will limit the size of simulations (# of nodes) that you can run. If you need to increase your limits, follow the instructions described earlier on this page. To run the nanoPU [[Firesim Simulations]] you will need to be able to run one f1.2xlarge instance and two c5.4xlarge instances.
+AWS limits access to particular instance types for new/infrequently used accounts to protect their infrastructure. You should make sure that your account has access to `f1.2xlarge` and `c5.4xlarge` instances by looking at the “Limits” page in the EC2 panel, which you can access [here](https://console.aws.amazon.com/ec2/v2/home#Limits:). The values listed on this page represent the maximum number of any of these instances that you can run at once, which will limit the size of simulations (# of nodes) that you can run. If you need to increase your limits, follow the instructions described earlier on this page. To run the nanoPU [[Firesim Simulations]] you will need to be able to run one `f1.2xlarge` instance and one `c5.4xlarge` instances. If you would like to build a custom FPGA image for Firesim simulations then you will need to be able to run two `c5.4xlarge` instances.
 
 ## Start a t2.nano instance to run the remaining configuration commands
 
@@ -61,7 +62,7 @@ To avoid having to deal with the messy process of installing packages on your lo
 Launch a `t2.nano` by following these instructions:
 
 1. Go to the [EC2 Management Console](https://console.aws.amazon.com/ec2/v2/home) and click “Launch Instance”.
-2. On the AMI selection page, select “Amazon Linux AMI…”, which should be the top option.
+2. On the AMI selection page, select “Amazon Linux AMI...”, which should be the top option.
 3. On the Choose an Instance Type page, select `t2.nano`.
 4. Click “Review and Launch” (we don’t need to change any other settings)
 5. On the review page, click “Launch”
@@ -97,7 +98,7 @@ aws configure
 
 See https://docs.aws.amazon.com/cli/latest/userguide/tutorial-ec2-ubuntu.html#configure-cli-launch-ec2 for more about aws configure. Within the prompt, you should specify the same region that you chose above (one of `us-east-1`, `us-west-2`, `eu-west-1`) and set the default output format to json. You will need to generate an AWS access key in the “Security Credentials” menu of your AWS settings (as instructed in https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys ).
 
-Again on the t2.nano instance, do the following:
+Again on the `t2.nano` instance, do the following:
 ```
 sudo yum -y install python-pip
 sudo pip install boto3
@@ -178,6 +179,12 @@ firesim managerinit
 
 This will first prompt you to setup AWS credentials on the instance, which allows the manager to automatically manage build/simulation nodes. See https://docs.aws.amazon.com/cli/latest/userguide/tutorial-ec2-ubuntu.html#configure-cli-launch-ec2 for more about these credentials. When prompted, you should specify the same region that you chose above and set the default output format to `json`.
 
-Next, it will create initial configuration files, which we will edit in later sections. Finally, it will prompt you for an email address, which is used to send email notifications upon FPGA build completion and optionally for workload completion. You can leave this blank if you do not wish to receive any notifications, but this is not recommended.
+Next, it will create initial configuration files, which we will overwrite shortly. Finally, it will prompt you for an email address, which is used to send email notifications upon FPGA build completion and optionally for workload completion. You can leave this blank if you do not wish to receive any notifications, but this is not recommended.
+
+Run the following commands to overwrite the default Firesim config files with ones that we will use for our nanoPU simulations:
+```
+cd ~/chipyard/sims/firesim/deploy/
+./setup-nanoPU-config.sh
+```
 
 Now you’re ready to launch nanoPU simulations!
