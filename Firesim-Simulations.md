@@ -139,6 +139,14 @@ When you start the jupyter notebook it should provide you with a link that looks
 Open the [Firesim-Evals.ipynb](https://github.com/l-nic/firesim/blob/lnic-dev/deploy/Firesim-Evals.ipynb) notebook located in the `chipyard/sims/firesim/deploy/` directory.
 Select `Kernel` > `Restart & Run All`.
 At this point, you should be able to view all the plots created from the Firesim simulation results.
+The results should closely match the ones presented in our paper.
+
+**Important:** When you are done running simulations remember to terminate the F1 instance that we were using. You can use the following command to do so:
+```
+cd ~/chipyard/sims/firesim/deploy/
+firesim -c workloads/lnic-evaluation/config_lnic_scheduling_runtime.ini terminaterunfarm
+```
+It always a good idea to verify that the instance has indeed been terminated in your EC2 console.
 
 # Building the FPGA Image
 
