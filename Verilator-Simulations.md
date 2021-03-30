@@ -96,7 +96,7 @@ $ cd ~/chipyard/software/net-app-tester/
 $ sudo bash
 # ./run_verilator_sims.py --test
 ```
-The test should complete with no errors.
+The test should complete with no errors. Occasionally, we've seen the following error: `ioctl: device or resource busy`, usually the first time the simulation is run. If you see this error, try re-running the simulation.
 
 ## Run
 
