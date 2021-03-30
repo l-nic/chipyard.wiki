@@ -122,6 +122,20 @@ Go to the [AWS Marketplace page for the FPGA Developer AMI](https://aws.amazon.c
 
 We have created a custom Amazon Machine Image (AMI) that has the necessary tools and repositories needed to run all the nanoPU simulations.
 You should use this AMI for your Firesim manager instance.
+Unfortunately, Amazon will not allow us to make the image public on the Community market place because it uses a number of licensed tools.
+Therefore, please send an email to `sibanez [at] stanford.edu` and indicate your numeric AWS account ID.
+You can use the following email template:
+```
+Subject: nanoPU Artifact AMI
+
+Hi,
+
+I would like to gain access to the nanoPU Artifact AMI.
+My AWS account ID is: XXXXXXXXXXXX
+
+Thank you.
+```
+We will share the AMI with you as soon as possible.
 
 ## Launching a “Manager Instance”
 
@@ -133,7 +147,7 @@ Head to the [EC2 Management Console](https://console.aws.amazon.com/ec2/v2/home)
 To launch a manager instance, follow these steps:
 
 1. From the main page of the EC2 Management Console, click `Launch Instance`. We use an on-demand instance here, so that your data is preserved when you stop/start the instance, and your data is not lost when pricing spikes on the spot market.
-2. When prompted to select an AMI, search in the Community AMIs tab for "**nanoPU Artifact v1.0**". _DO NOT USE ANY OTHER VERSION_
+2. When prompted to select an AMI, search in the "My AMIs" tab for "**nanoPU Artifact v1.0**".
 3. When prompted to choose an instance type, select the instance type of your choosing. A good choice is a `c5.4xlarge`.
 4. On the “Configure Instance Details” page:
 * First make sure that the `firesim` VPC is selected in the drop-down box next to “Network”. Any subnet within the `firesim` VPC is fine.
