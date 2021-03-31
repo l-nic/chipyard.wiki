@@ -173,7 +173,7 @@ At this point, you can run simulations that use your new FPGA image.
 Firesim will copy logs and reports into the `results-build/` directory after the build completes.
 You can use these files to debug build issues as well as check for timing errors.
 
-**OSDI21 AEC:** If you decide to do this step, you will not receive an email notification when the AFI is generated because the instance is currently configured to send notifications to us. Instead, you will need to periodically check that status of the `buildafi` command to see if it has completed.
+**OSDI21 AEC:** If you decide to do this step, you will not receive an email notification when the AFI is generated because the instance is currently configured to send notifications to us. Instead, you will need to periodically check the status of the `buildafi` command to see if it has completed.
 
 # Additional Topologies
 
