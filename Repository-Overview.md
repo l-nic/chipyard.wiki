@@ -32,6 +32,7 @@ See the [Chipyard documentation](https://chipyard.readthedocs.io/en/latest/index
 # Rocket Chip
 
 The [Rocket-Chip](https://github.com/l-nic/rocket-chip/tree/lnic-dev) repo contains all of the Chisel source code for the modified RISC-V Rocket core.
+[Chisel](https://www.chisel-lang.org/) is a domain specific language for constructing hardware circuits and is embedded in Scala. 
 Here is an overview of the relevant files:
 ```
 rocket-chip/src/main/scala/rocket/ # All of the Chisel code for the Rocket core
