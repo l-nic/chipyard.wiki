@@ -6,7 +6,7 @@ It achieves its goal by providing a _fast path_ between the network and applicat
 We built an FPGA prototype of the nanoPU fast path using the [Chipyard](https://chipyard.readthedocs.io/en/latest/index.html) development environment and evaluated it using a combination of cycle-accurate software simulations with [Verilator](https://www.veripool.org/wiki/verilator) and cycle-accurate AWS FPGA-accelerated simulations with [Firesim](https://fires.im/).
 
 This wiki provides an overview of the nanoPU source code repositories as well as detailed instructions to reproduce the results presented in our OSDI paper.
-In order to facilitate reproducibility, we have developed a custom AWS EC2 image with all the necessary tools and repositories pre-installed and made it publicly available on the community marketplace.
+In order to facilitate reproducibility, we have developed a custom AWS EC2 image with all the necessary tools and repositories pre-installed.
 We hope this artifact will provide a useful starting point for other researchers to build upon the nanoPU.
 See the following pages for additional documentation:
 
