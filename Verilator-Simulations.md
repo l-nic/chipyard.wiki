@@ -72,7 +72,7 @@ $ cd ~/chipyard/sims/firesim
 $ source sourceme-f1-manager.sh
 ```
 
-The RISC-V test programs should already be compiled on the provided instance, but to double check run the following commands:
+**The RISC-V test programs should already be compiled on the provided instance, but to double check run the following commands:**
 ```
 $ cd ~/chipyard/tests-lnic
 $ make
@@ -80,7 +80,7 @@ $ cd ~/chipyard/tests-icenic
 $ make
 ```
 
-The nanoPU (i.e., L-NIC) and Traditional (i.e., IceNIC) Verilator simulation models should also already be compiled on the provided instance, so you should NOT need to run the commands below, unless you decide to make changes to the Chisel source code.
+The nanoPU (i.e., L-NIC) and Traditional (i.e., IceNIC) Verilator simulation models should also already be compiled on the provided instance, **so you should NOT need to run the commands below, unless you decide to make changes to the Chisel source code**.
 Each model will take about 15 minutes to compile.
 ```
 $ cd ~/chipyard/sims/verilator
