@@ -17,8 +17,8 @@ See the following pages for additional documentation:
 
 ### Note to OSDI Artifact Evaluation Committee
 
-Rather than asking you to set up and use your own AWS accounts, we have given you access to one of our own AWS instances.
-We have included the public IP address as well as the private SSH key that you should use to access the instance in the `Bidding instructions/requirements` section on HotCRP.
+Rather than having you set up and use personal AWS accounts, we instead provide access to one of our own AWS instances for AE.
+We have included the public IP address as well as the private SSH key to access the instance in the `Bidding instructions/requirements` section on HotCRP.
 
-To evaluate the artifact, you can skip the AWS Setup Instructions and proceed directly to the Verilator Simualtions.
+To evaluate the artifact, you can skip the AWS Setup Instructions and proceed directly to the Verilator Simulations.
 For the "Kick the Tires" phase, please complete the instructions listed in both [[Verilator Simulations]] and [[Firesim Simulations]] up to the **Test** section.
