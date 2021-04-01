@@ -116,6 +116,7 @@ Note that you can also run each simulation separately if you prefer:
 # ./run_verilator_sims.py --fig5
 # ./run_verilator_sims.py --fig6
 ```
+Be sure to exit the sudo bash shell before proceeding to the next section.
 
 ## Analyze the Results
 
