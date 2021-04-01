@@ -21,4 +21,4 @@ Rather than having you set up and use personal AWS accounts, we instead provide 
 We have included the public IP address as well as the private SSH key to access the instance in the `Bidding instructions/requirements` section on HotCRP.
 
 To evaluate the artifact, you can skip the AWS Setup Instructions and proceed directly to the Verilator Simulations.
-For the "Kick the Tires" phase, please complete the instructions listed in both [[Verilator Simulations]] and [[Firesim Simulations]] up to the **Test** section. For the "Full Evaluation" phase, continue onto the **Run** and *Analyze the Results* sections.
+For the "Kick the Tires" phase, please complete the instructions listed in both [[Verilator Simulations]] and [[Firesim Simulations]] up to the **Test** section. For the "Full Evaluation" phase, continue onto the **Run** and **Analyze the Results** sections.
