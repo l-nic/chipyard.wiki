@@ -65,6 +65,7 @@ First `ssh` into your AWS manager instance if you have not already done so:
 ```
 ssh -i firesim.pem -L 8888:localhost:8888 centos@YOUR_INSTANCE_IP
 ```
+Note that we are forwarding port 8888 over the SSH connection so that we can access a Jupyter notebook server that we will run later.
 
 Set up the environment:
 ```
@@ -96,7 +97,7 @@ $ cd ~/chipyard/software/net-app-tester/
 $ sudo bash
 # ./run_verilator_sims.py --test
 ```
-The test should complete with no errors. Occasionally, we've seen the following error: `ioctl: device or resource busy`, usually the first time the simulation is run. If you see this error, try re-running the simulation.
+The test should complete within a couple of minutes with no errors. Occasionally, we've seen the following error: `ioctl: device or resource busy`, usually the first time the simulation is run. If you see this error, try re-running the simulation.
 
 ## Run
 
