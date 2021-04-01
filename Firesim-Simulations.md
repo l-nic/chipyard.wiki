@@ -73,6 +73,7 @@ First `ssh` into your manager instance if you have not already done so:
 ```
 ssh -i firesim.pem -L 8888:localhost:8888 centos@YOUR_INSTANCE_IP
 ```
+Note that we are forwarding port 8888 over the SSH connection so that we can access a Jupyter notebook server that we will run later.
 
 We **highly** recommend using a `tmux` session for the following commands to ensure that simulation results are not lost as a result of a flaky network connection to your manager:
 ```
