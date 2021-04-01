@@ -142,7 +142,7 @@ Select `Kernel` > `Restart & Run All`.
 At this point, you should be able to view all the plots created from the Firesim simulation results.
 The results should closely match the ones presented in our paper.
 
-**Important: When you are done running simulations remember to terminate the F1 instance that we were using. You can use the following command to do so:**
+**Important: When you are done running simulations remember to terminate the F1 instance that you were using. You can use the following command to do so:**
 ```
 cd ~/chipyard/sims/firesim/deploy/
 firesim -c workloads/lnic-evaluation/config_lnic_scheduling_runtime.ini terminaterunfarm
